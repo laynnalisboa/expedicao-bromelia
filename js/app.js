@@ -65,7 +65,7 @@
   function caminhoImagem(src, el) {
     var d = IMG_DIMS[src];
     if (d) { el.setAttribute('width', d[0]); el.setAttribute('height', d[1]); }
-    return suportaWebp && /\.jpg$/.test(src) ? src.replace(/\.jpg$/, '.webp') : src;
+    return suportaWebp && /^img\/.*\.(jpg|png)$/.test(src) ? src.replace(/\.(jpg|png)$/, '.webp') : src;
   }
 
   function definirAtributo(el, nome, valor) {
@@ -501,12 +501,19 @@
   // 17. Bahia: 4 regiões
   // ---------------------------------------------------------------------------
   function criarBahia() {
+    // Fotos autorais feitas no campus (a do portão é de Amélia Rodrigues, fica de fora).
+    var FOTOS_CAMPUS = UEFS.filter(function (u) { return u.legenda.indexOf('Amélia Rodrigues') < 0; })
+      .map(function (u) { return { img: u.img, t: u.legenda }; });
     // Duas cores das regiões ficam claras demais sob texto branco; no selo
     // usamos o tom seguinte, mais escuro, para manter o contraste AA.
     var FUNDO_ESCURO = { '#059669': '#047857', '#CA8A04': '#A16207' };
     return secao($('#bahia'), { regiao: 'caatinga' }, function (s, m) {
       var regiao = REGIOES.filter(function (g) { return g.id === s.regiao; })[0];
-      var v = { regiao: regiao, regiaoFundo: FUNDO_ESCURO[regiao.cor] || regiao.cor };
+      var v = {
+        regiao: regiao,
+        regiaoFundo: FUNDO_ESCURO[regiao.cor] || regiao.cor,
+        abrirUefs: function () { lightbox.abrir(FOTOS_CAMPUS, 0, 'Fotos do campus da UEFS'); }
+      };
       REGIOES.forEach(function (g) {
         v['reg_' + g.id] = { sel: s.regiao === g.id, pick: function () { m.set({ regiao: g.id }); } };
       });
@@ -539,26 +546,24 @@
   // ---------------------------------------------------------------------------
   // 20. Galeria com lightbox
   // ---------------------------------------------------------------------------
-  function criarGaleria() {
+  // Lightbox compartilhado: abre qualquer lista de fotos ({ img, t }).
+  function criarLightbox() {
     var dialogo = $('#lightbox');
     var abridor = null;
-    var total = GALERIA.length;
-
-    var caixa = secao(dialogo, { i: 0 }, function (s, m) {
+    var caixa = secao(dialogo, { lista: GALERIA, i: 0, rotulo: '' }, function (s, m) {
+      var total = s.lista.length;
       return {
-        foto: GALERIA[s.i],
+        rotulo: s.rotulo,
+        foto: s.lista[s.i],
         posicao: (s.i + 1) + ' de ' + total,
         anterior: function () { m.set({ i: (s.i - 1 + total) % total }); },
         proxima: function () { m.set({ i: (s.i + 1) % total }); },
         fechar: function () { dialogo.close(); }
       };
     });
-
-    function abrir(i) {
-      abridor = document.activeElement;
-      caixa.set({ i: i });
-      if (typeof dialogo.showModal === 'function') dialogo.showModal();
-      else dialogo.setAttribute('open', '');
+    function passo(d) {
+      var total = caixa.estado.lista.length;
+      caixa.set({ i: (caixa.estado.i + d + total) % total });
     }
 
     dialogo.addEventListener('click', function (e) {
@@ -566,21 +571,35 @@
       if (e.target === dialogo) dialogo.close();
     });
     dialogo.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); caixa.set({ i: (caixa.estado.i - 1 + total) % total }); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); caixa.set({ i: (caixa.estado.i + 1) % total }); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); passo(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); passo(1); }
     });
     dialogo.addEventListener('close', function () {
       if (abridor && abridor.focus) abridor.focus();
     });
 
-    var mod = secao($('#galeria'), {}, function () {
+    return {
+      mod: caixa,
+      abrir: function (lista, i, rotulo) {
+        abridor = document.activeElement;
+        caixa.set({ lista: lista, i: i || 0, rotulo: rotulo });
+        if (typeof dialogo.showModal === 'function') dialogo.showModal();
+        else dialogo.setAttribute('open', '');
+      }
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // 20. Galeria
+  // ---------------------------------------------------------------------------
+  function criarGaleria() {
+    return secao($('#galeria'), {}, function () {
       return {
         galeria: GALERIA.map(function (g, i) {
-          return Object.assign({}, g, { abrir: function () { abrir(i); } });
+          return Object.assign({}, g, { abrir: function () { lightbox.abrir(GALERIA, i, 'Galeria: foto ampliada'); } });
         })
       };
     });
-    return [mod, caixa];
   }
 
   // ---------------------------------------------------------------------------
@@ -644,14 +663,36 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 23. Laboratório de jogos: chave, memória e "É bromélia ou não?"
+  // Vestibulares: recorte da questão + gabarito e explicação sob demanda
+  // ---------------------------------------------------------------------------
+  function criarVestibular() {
+    return secao($('#vestibular'), { abertas: {} }, function (s, m) {
+      return {
+        questoes: VESTIBULAR.map(function (q, i) {
+          var aberta = !!s.abertas[i];
+          return Object.assign({}, q, {
+            aberta: aberta,
+            painelId: 'vest-resposta-' + (i + 1),
+            rotulo: aberta ? (q.dissertativa ? 'Esconder resposta' : 'Esconder gabarito') : (q.dissertativa ? 'Ver resposta e explicação' : 'Ver gabarito e explicação'),
+            links: q.revise.map(function (r) { return { t: r[0], h: r[1] }; }),
+            toggle: function () {
+              var a = Object.assign({}, s.abertas);
+              a[i] = !a[i];
+              m.set({ abertas: a });
+            }
+          });
+        })
+      };
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 23. Laboratório de jogos: memória e "É bromélia ou não?"
   // ---------------------------------------------------------------------------
   function criarJogos() {
-    var NOMES = ['Chave de identificação', 'Jogo da memória', 'É bromélia ou não?'];
+    var NOMES = ['Jogo da memória', 'É bromélia ou não?'];
     var estado = {
       jogo: 0,
-      // chave de identificação
-      ex: 'amarela', kPath: ['q1'], kTrilha: [], kRes: null,
       // memória
       memOrdem: embaralhar(MEM.length * 2), memAbertas: [], memAchados: [], memJog: 0, memTrava: false,
       // é bromélia ou não?
@@ -659,8 +700,6 @@
     };
 
     return secao($('#jogos'), estado, function (s, m) {
-      var exemplar = EXEMPLARES.filter(function (x) { return x.id === s.ex; })[0];
-      var no = CHAVE[s.kPath[s.kPath.length - 1]];
       var nf = Math.min(s.fi, FALSAS.length - 1);
       var falsa = FALSAS[nf];
       var respondida = s.fr !== null;
@@ -680,34 +719,7 @@
         jogoTabs: NOMES.map(function (nm, k) {
           return { n: String(k + 1), nome: nm, sel: k === s.jogo, pick: function () { m.set({ jogo: k }); } };
         }),
-        jogoChave: s.jogo === 0, jogoMemoria: s.jogo === 1, jogoFalsa: s.jogo === 2,
-
-        // chave de identificação
-        exemplares: EXEMPLARES.map(function (x) {
-          return { nome: x.nome, img: x.img, sel: x.id === s.ex, pick: function () { m.set({ ex: x.id, kPath: ['q1'], kTrilha: [], kRes: null }); } };
-        }),
-        exemplar: exemplar,
-        temExemplar: exemplar.exp !== null,
-        chaveTrilha: s.kTrilha,
-        chavePasso: s.kPath.length,
-        chaveEmPergunta: s.kRes === null,
-        chaveEmResultado: s.kRes !== null,
-        chaveNo: no,
-        chaveOps: no.ops.map(function (o) {
-          return {
-            t: o[0],
-            pick: function () {
-              var tr = s.kTrilha.concat([o[0]]);
-              if (o[1].indexOf('R_') === 0) m.set({ kRes: o[1], kTrilha: tr });
-              else m.set({ kPath: s.kPath.concat([o[1]]), kTrilha: tr });
-            }
-          };
-        }),
-        chaveRes: s.kRes ? CHAVE_RES[s.kRes] : CHAVE_RES.R_brom,
-        chaveConf: exemplar.exp === s.kRes
-          ? { t: 'A chave chegou à resposta esperada!', estado: 'ok' }
-          : { t: 'Resultado diferente do esperado. Observe a foto de novo.', estado: 'erro' },
-        chaveReiniciar: function () { m.set({ kPath: ['q1'], kTrilha: [], kRes: null }); },
+        jogoMemoria: s.jogo === 0, jogoFalsa: s.jogo === 1,
 
         // memória
         memCartas: s.memOrdem.map(function (ci, pos) {
@@ -822,11 +834,14 @@
   // não tentar preenchê-las.
   ['#nome', '#evolucao', '#lightbox'].forEach(function (sel) { $(sel)._modulo = true; });
 
+  var lightbox = criarLightbox();
+  lightbox.mod.render();
+
   [
     criarCabecalho, criarConceitos, criarClassificacao, criarNome, criarSubfamilias,
     criarAnatomia, criarMorfologia, criarFlor, criarCam, criarCiclo, criarTipos, criarMapa,
     criarEcologia, criarEvolucao, criarBahia, criarUefs, criarGaleria, criarConservacao,
-    criarJogos, criarQuiz, criarGlossario
+    criarVestibular, criarJogos, criarQuiz, criarGlossario
   ].forEach(function (criar) {
     [].concat(criar()).forEach(function (mod) { mod.render(); });
   });
