@@ -37,6 +37,11 @@
     return a;
   }
 
+  // Fonte da imagem (autor, licença, origem), definida em CREDITOS no dados.js
+  function creditoDe(src) {
+    return CREDITOS[src] || '';
+  }
+
   function contar(lista, fn) {
     return lista.filter(fn).length;
   }
@@ -85,7 +90,11 @@
       t = t == null ? '' : String(t);
       if (el.textContent !== t) el.textContent = t;
     }
-    if (ds.if !== undefined) el.hidden = !ler(ctx, ds.if);
+    if (ds.if !== undefined) {
+      // setAttribute em vez de el.hidden: funciona também em elementos SVG
+      if (ler(ctx, ds.if)) el.removeAttribute('hidden');
+      else el.setAttribute('hidden', '');
+    }
     if (ds.on !== undefined) el._acao = ler(ctx, ds.on);
     if (ds.style !== undefined) {
       ds.style.split(';').forEach(function (decl) {
@@ -237,6 +246,7 @@
         cards: CARDS.map(function (c, i) {
           return Object.assign({}, c, {
             num: '0' + (i + 1),
+            credito: creditoDe(c.img),
             flipped: !!s.flip[i],
             toggle: function () {
               var f = Object.assign({}, s.flip);
@@ -286,7 +296,7 @@
     return secao($('#subfamilias'), { linha: 2, clado: 'classica' }, function (s, m) {
       var classico = s.clado === 'classica';
       return {
-        subs: SUBS,
+        subs: SUBS.map(function (x) { return Object.assign({}, x, { credito: creditoDe(x.img) }); }),
         linhas: LINHAS.map(function (l, i) {
           return Object.assign({}, l, { sel: i === s.linha, pick: function () { m.set({ linha: i }); } });
         }),
@@ -328,7 +338,11 @@
         orgaos: ORGAOS.map(function (o, i) {
           return { nome: o.nome, sel: i === s.orgao, pick: function () { m.set({ orgao: i }); } };
         }),
-        orgao: Object.assign({}, ORGAOS[s.orgao], { fit: ORGAOS[s.orgao].fit || 'cover' }),
+        orgao: Object.assign({}, ORGAOS[s.orgao], {
+          fit: ORGAOS[s.orgao].fit || 'cover',
+          credito: creditoDe(ORGAOS[s.orgao].img),
+          sementes: ORGAOS[s.orgao].sementes && ORGAOS[s.orgao].sementes.map(function (x) { return Object.assign({ credito: creditoDe(x.img) }, x); })
+        }),
         orgaoNum: s.orgao + 1,
         orgaoPrev: function () { m.set({ orgao: (s.orgao + total - 1) % total }); },
         orgaoNext: function () { m.set({ orgao: (s.orgao + 1) % total }); }
@@ -460,7 +474,7 @@
         e: e,
         stopNum: idx + 1,
         visitCount: n,
-        fotoAtual: e.fotos[Math.min(s.foto, e.fotos.length - 1)],
+        fotoAtual: Object.assign({ credito: creditoDe(e.fotos[Math.min(s.foto, e.fotos.length - 1)].src) }, e.fotos[Math.min(s.foto, e.fotos.length - 1)]),
         thumbs: e.fotos.length > 1 ? e.fotos.map(function (f, k) {
           return { src: f.src, aria: 'Ver foto: ' + f.legenda, sel: k === s.foto, pick: function () { m.set({ foto: k }); } };
         }) : [],
@@ -481,20 +495,69 @@
         ecoTabs: ECO.map(function (x, k) {
           return { nome: x.nome, sel: k === s.eco, pick: function () { m.set({ eco: k }); } };
         }),
-        eco: ECO[s.eco]
+        eco: Object.assign({ credito: creditoDe(ECO[s.eco].img) }, ECO[s.eco])
       };
     });
   }
 
   function criarEvolucao() {
+    var total = MARCOS.length;
     return secao($('#evolucao'), { marco: 0 }, function (s, m) {
+      var atual = MARCOS[s.marco];
       return {
         marcos: MARCOS.map(function (x, k) {
-          return { n: x.n, quando: x.quando, curto: x.curto, sel: k === s.marco, pick: function () { m.set({ marco: k }); } };
+          return {
+            n: x.n, curto: x.curto, sel: k === s.marco,
+            pos: (100 - x.ma) + '%',
+            pick: function () { m.set({ marco: k }); }
+          };
         }),
-        marco: MARCOS[s.marco]
+        // relógio de 24 h: 100 milhões de anos = um dia inteiro (uma volta)
+        marco: Object.assign({ angulo: ((100 - atual.ma) / 100 * 360) + 'deg' }, atual),
+        marcoNum: s.marco + 1,
+        cenas: MARCOS.map(function (x, k) { return k === s.marco; }),
+        per: {
+          cretaceo: atual.ma > 66,
+          paleogeno: atual.ma <= 66 && atual.ma > 23,
+          neogeno: atual.ma <= 23 && atual.ma > 2.58,
+          quaternario: atual.ma <= 2.58
+        },
+        anterior: function () { m.set({ marco: (s.marco - 1 + total) % total }); },
+        proximo: function () { m.set({ marco: (s.marco + 1) % total }); }
       };
     });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 16. História: setas que percorrem a linha do tempo
+  // ---------------------------------------------------------------------------
+  function criarHistoria() {
+    var lista = $('#historia .hist-rolagem');
+    var mod = secao($('#historia'), {}, function () {
+      var caixa = lista.getBoundingClientRect();
+      var itens = lista.querySelectorAll('.hist-item');
+      var primeiro = itens[0].getBoundingClientRect();
+      var ultimo = itens[itens.length - 1].getBoundingClientRect();
+      function passo(d) {
+        var item = lista.querySelector('.hist-item');
+        var largura = item ? item.getBoundingClientRect().width + 20 : 300;
+        lista.scrollBy({ left: d * largura, behavior: menosMovimento.matches ? 'auto' : 'smooth' });
+      }
+      return {
+        noInicio: primeiro.left >= caixa.left - 4,
+        noFim: ultimo.right <= caixa.right + 4,
+        anterior: function () { passo(-1); },
+        proximo: function () { passo(1); }
+      };
+    });
+    var pendente = null;
+    function atualizar() {
+      if (pendente) return;
+      pendente = requestAnimationFrame(function () { pendente = null; mod.render(); });
+    }
+    lista.addEventListener('scroll', atualizar, { passive: true });
+    window.addEventListener('resize', atualizar);
+    return mod;
   }
 
   // ---------------------------------------------------------------------------
@@ -502,8 +565,11 @@
   // ---------------------------------------------------------------------------
   function criarBahia() {
     // Fotos autorais feitas no campus (a do portão é de Amélia Rodrigues, fica de fora).
-    var FOTOS_CAMPUS = UEFS.filter(function (u) { return u.legenda.indexOf('Amélia Rodrigues') < 0; })
-      .map(function (u) { return { img: u.img, t: u.legenda }; });
+    var FOTOS_CAMPUS = [];
+    UEFS_GRUPOS.forEach(function (g) {
+      if (g.local !== 'Campus da UEFS') return;
+      g.fotos.forEach(function (f) { FOTOS_CAMPUS.push({ img: f.img, t: f.legenda, credito: 'Foto: Laynna Lisboa Alves' }); });
+    });
     // Duas cores das regiões ficam claras demais sob texto branco; no selo
     // usamos o tom seguinte, mais escuro, para manter o contraste AA.
     var FUNDO_ESCURO = { '#059669': '#047857', '#CA8A04': '#A16207' };
@@ -522,21 +588,20 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 18. Fotos UEFS: cartões que viram
+  // 18. Registros autorais: fotos agrupadas por tema; cada foto abre no lightbox
   // ---------------------------------------------------------------------------
   function criarUefs() {
-    return secao($('#uefs'), { flip: {} }, function (s, m) {
+    return secao($('#uefs'), {}, function () {
       return {
-        uefs: UEFS.map(function (u, k) {
-          var f = !!s.flip[k];
-          return Object.assign({}, u, {
-            flipped: f,
-            aria: (f ? 'Voltar à foto: ' : 'Ver curiosidade: ') + u.legenda,
-            toggle: function () {
-              var nf = Object.assign({}, s.flip);
-              nf[k] = !nf[k];
-              m.set({ flip: nf });
-            }
+        grupos: UEFS_GRUPOS.map(function (g) {
+          var lista = g.fotos.map(function (f) {
+            return { img: f.img, t: f.legenda + ' · ' + g.local, credito: 'Foto: Laynna Lisboa Alves' };
+          });
+          return Object.assign({}, g, {
+            n: g.fotos.length,
+            fotos: g.fotos.map(function (f, i) {
+              return Object.assign({}, f, { abrir: function () { lightbox.abrir(lista, i, g.titulo + ': fotos'); } });
+            })
           });
         })
       };
@@ -550,7 +615,7 @@
   function criarLightbox() {
     var dialogo = $('#lightbox');
     var abridor = null;
-    var caixa = secao(dialogo, { lista: GALERIA, i: 0, rotulo: '' }, function (s, m) {
+    var caixa = secao(dialogo, { lista: [{ img: '', t: '' }], i: 0, rotulo: '' }, function (s, m) {
       var total = s.lista.length;
       return {
         rotulo: s.rotulo,
@@ -592,11 +657,13 @@
   // ---------------------------------------------------------------------------
   // 20. Galeria
   // ---------------------------------------------------------------------------
+  var FOTOS_GALERIA = GALERIA.map(function (g) { return { img: g.img, t: g.t, credito: creditoDe(g.img) }; });
+
   function criarGaleria() {
     return secao($('#galeria'), {}, function () {
       return {
         galeria: GALERIA.map(function (g, i) {
-          return Object.assign({}, g, { abrir: function () { lightbox.abrir(GALERIA, i, 'Galeria: foto ampliada'); } });
+          return Object.assign({}, g, { credito: creditoDe(g.img), abrir: function () { lightbox.abrir(FOTOS_GALERIA, i, 'Galeria: foto ampliada'); } });
         })
       };
     });
@@ -748,6 +815,7 @@
           };
         }),
         memJogadas: s.memJog,
+        memCreditos: MEM.map(function (x) { return x.termo + ': ' + creditoDe(x.img).replace(/^Foto: /, ''); }).join('; '),
         memPares: s.memAchados.length,
         memVenceu: s.memAchados.length === MEM.length,
         memReiniciar: function () {
@@ -840,7 +908,7 @@
   [
     criarCabecalho, criarConceitos, criarClassificacao, criarNome, criarSubfamilias,
     criarAnatomia, criarMorfologia, criarFlor, criarCam, criarCiclo, criarTipos, criarMapa,
-    criarEcologia, criarEvolucao, criarBahia, criarUefs, criarGaleria, criarConservacao,
+    criarEcologia, criarEvolucao, criarHistoria, criarBahia, criarUefs, criarGaleria, criarConservacao,
     criarVestibular, criarJogos, criarQuiz, criarGlossario
   ].forEach(function (criar) {
     [].concat(criar()).forEach(function (mod) { mod.render(); });
