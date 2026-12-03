@@ -341,7 +341,13 @@
         orgao: Object.assign({}, ORGAOS[s.orgao], {
           fit: ORGAOS[s.orgao].fit || 'cover',
           credito: creditoDe(ORGAOS[s.orgao].img),
-          sementes: ORGAOS[s.orgao].sementes && ORGAOS[s.orgao].sementes.map(function (x) { return Object.assign({ credito: creditoDe(x.img) }, x); })
+          sementes: ORGAOS[s.orgao].sementes && ORGAOS[s.orgao].sementes.map(function (x, i, todas) {
+            return Object.assign({ credito: creditoDe(x.img) }, x, {
+              abrir: function () {
+                lightbox.abrir(todas.map(function (y) { return { img: y.img, t: y.legenda, credito: creditoDe(y.img) }; }), i, ORGAOS[s.orgao].galeriaTitulo || 'Fotos');
+              }
+            });
+          })
         }),
         orgaoNum: s.orgao + 1,
         orgaoPrev: function () { m.set({ orgao: (s.orgao + total - 1) % total }); },
@@ -495,7 +501,15 @@
         ecoTabs: ECO.map(function (x, k) {
           return { nome: x.nome, sel: k === s.eco, pick: function () { m.set({ eco: k }); } };
         }),
-        eco: Object.assign({ credito: creditoDe(ECO[s.eco].img) }, ECO[s.eco])
+        eco: Object.assign({}, ECO[s.eco], {
+          fotos: ECO[s.eco].fotos.map(function (f, i, todas) {
+            return Object.assign({ credito: creditoDe(f.img) }, f, {
+              abrir: function () {
+                lightbox.abrir(todas.map(function (x) { return { img: x.img, t: x.legenda, credito: creditoDe(x.img) }; }), i, ECO[s.eco].titulo);
+              }
+            });
+          })
+        })
       };
     });
   }

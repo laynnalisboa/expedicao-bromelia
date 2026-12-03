@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Expedição Bromélia · Bromeliaceae</title>
+<title>Expedição Bromélia: explorando a família Bromeliaceae</title>
 <meta name="description" content="Site escolar de Botânica sobre a família Bromeliaceae: classificação, anatomia, ecologia, distribuição, conservação e jogos.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +52,7 @@ Expedição Bromélia
 <section class="hero-section" id="inicio">
 <div class="hero-row">
 <div class="hero-box">
-<h1 class="hero-title">Bromélias: os <span class="hero-span">prédios vivos</span> da <span class="hero-span-2">floresta</span></h1>
+<h1 class="hero-title">Expedição Bromélia: <span class="hero-span">explorando</span> a família <span class="hero-span-2">Bromeliaceae</span></h1>
 <p class="hero-text">Uma única bromélia pode funcionar como um <strong class="hero-strong">ecossistema inteiro</strong>: suas folhas formam reservatórios de água que abrigam anfíbios, insetos, crustáceos e algas no alto das árvores. Conheça a família de plantas que transformou a falta de água e de solo em vantagem evolutiva.</p>
 <div class="hero-row-2">
 <a class="hero-link" href="#mapa">Explorar o mapa <span class="hero-span-3"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
@@ -201,7 +201,7 @@ Expedição Bromélia
 </div>
 </div>
 <div class="desc-generos">
-<p class="desc-label desc-label--escuro">Gêneros nativos do Brasil citados na obra</p>
+<p class="desc-label desc-label--escuro">Gêneros nativos do Brasil</p>
 <ul class="desc-lista"><li class="desc-genero">Acanthostachys</li><li class="desc-genero">Aechmea</li><li class="desc-genero">Alcantarea</li><li class="desc-genero">Ananas</li><li class="desc-genero">Andrea</li><li class="desc-genero">Araeococcus</li><li class="desc-genero">Billbergia</li><li class="desc-genero">Bromelia</li><li class="desc-genero">Canistropsis</li><li class="desc-genero">Canistrum</li><li class="desc-genero">Catopsis</li><li class="desc-genero">Connellia</li><li class="desc-genero">Cottendorfia</li><li class="desc-genero">Cryptanthus</li><li class="desc-genero">Deuterocohnia</li><li class="desc-genero">Disteganthus</li><li class="desc-genero">Dyckia</li><li class="desc-genero">Edmundoa</li><li class="desc-genero">Encholirium</li><li class="desc-genero">Fernseea</li><li class="desc-genero">Fosterella</li><li class="desc-genero">Guzmania</li><li class="desc-genero">Hohenbergia</li><li class="desc-genero">Lymania</li><li class="desc-genero">Navia</li><li class="desc-genero">Neoglaziovia</li><li class="desc-genero">Neoregelia</li><li class="desc-genero">Nidularium</li><li class="desc-genero">Orthophytum</li><li class="desc-genero">Pitcairnia</li><li class="desc-genero">Portea</li><li class="desc-genero">Pseudananas</li><li class="desc-genero">Puya</li><li class="desc-genero">Quesnelia</li><li class="desc-genero">Racinaea</li><li class="desc-genero">Ronnbergia</li><li class="desc-genero">Streptocalyx</li><li class="desc-genero">Tillandsia</li><li class="desc-genero">Vriesea</li><li class="desc-genero">Wittrockia</li></ul>
 <p class="desc-fonte">Fonte: Souza e Lorenzi (2005), <i>Botânica sistemática</i>, p. 176–177. A lista de gêneros segue a obra; a delimitação de alguns deles mudou desde então.</p>
 </div>
@@ -288,7 +288,7 @@ Expedição Bromélia
 <div class="subs-box-8">
 <p class="subs-label-3">Figura · Filogenia</p>
 <h3 class="subs-title-3">Da classificação clássica às 8 subfamílias</h3>
-<p class="subs-text-4">Por muito tempo, a literatura dividiu a família em três subfamílias. Ao comparar o DNA das bromélias, os botânicos perceberam que Pitcairnioideae juntava linhagens que não formam um grupo natural. Hoje são reconhecidas 8 subfamílias, cada uma correspondendo a um ramo completo da árvore.</p>
+<p class="subs-text-4">Por muito tempo, a literatura dividiu a família em três subfamílias. Ao comparar o DNA das bromélias, os botânicos perceberam que Pitcairnioideae juntava linhagens que não formam um grupo monofilético, isto é, um grupo que reúne um ancestral e todos os seus descendentes. Hoje são reconhecidas 8 subfamílias, cada uma correspondendo a um ramo completo da árvore.</p>
 </div>
 <div class="subs-row-5" role="group" aria-label="Escolha a classificação">
 <button class="subs-btn-2" type="button" data-on="verClassica" data-a-aria-pressed="{{modoClassico}}">Clássica · 3 subfamílias</button>
@@ -382,10 +382,10 @@ Expedição Bromélia
 <p class="morf-text-3" data-text="{{orgao.curiosidade}}"></p>
 </div>
 <div class="morf-sementes" data-if="orgao.sementes" hidden>
-<p class="morf-sementes-titulo">Sementes</p>
+<p class="morf-sementes-titulo" data-text="{{orgao.galeriaTitulo}}"></p>
 <div class="morf-sementes-grid">
 <template data-for="se in orgao.sementes">
-<figure class="morf-semente"><div class="morf-semente-foto"><img class="img-cover" loading="lazy" decoding="async" data-a-src="{{se.img}}" data-a-alt="{{se.legenda}}"><span class="foto-credito foto-credito--be" data-text="{{se.credito}}"></span></div><figcaption class="morf-semente-legenda" data-text="{{se.legenda}}"></figcaption></figure>
+<figure class="morf-semente"><button class="morf-semente-foto" type="button" data-on="se.abrir" data-a-aria-label="Ampliar foto: {{se.legenda}}"><img class="img-cover" loading="lazy" decoding="async" data-a-src="{{se.img}}" data-a-alt="{{se.legenda}}"><span class="foto-credito foto-credito--be" data-text="{{se.credito}}"></span></button><figcaption class="morf-semente-legenda" data-text="{{se.legenda}}"></figcaption></figure>
 </template>
 </div>
 </div>
@@ -722,8 +722,10 @@ Expedição Bromélia
 </template>
 </div>
 <div class="eco-row-2">
-<div class="eco-box">
-<img loading="lazy" decoding="async" class="img-fill" data-a-src="{{eco.img}}" data-a-alt="{{eco.alt}}"><span class="foto-credito foto-credito--be" data-text="{{eco.credito}}"></span>
+<div class="eco-box eco-mosaico">
+<template data-for="f in eco.fotos">
+<button class="eco-foto" type="button" data-on="f.abrir" data-a-aria-label="Ampliar foto: {{f.legenda}}"><img loading="lazy" decoding="async" class="img-cover" data-a-src="{{f.img}}" data-a-alt="{{f.legenda}}"><span class="eco-foto-legenda" data-text="{{f.legenda}}"></span><span class="foto-credito" data-text="{{f.credito}}"></span></button>
+</template>
 </div>
 <div class="eco-box-2">
 <h3 class="eco-title" data-text="{{eco.titulo}}"></h3>
@@ -792,7 +794,7 @@ Expedição Bromélia
 </div>
 </div>
 </article>
-<p class="evo-nota">O relógio imagina os 100 milhões de anos da família como um único dia de 24 horas: cada parada acontece no horário mostrado.</p>
+<p class="evo-nota">O relógio imagina os 100 milhões de anos da família como um único dia de 24 horas: cada parada acontece no horário mostrado. As datas são estimativas de relógio molecular, com margem de erro (Givnish et al., 2011).</p>
 </div>
 </div>
 </section>
@@ -885,25 +887,41 @@ Expedição Bromélia
 <article class="social-card">
 <div class="social-box">
 <span class="social-tag">Saúde pública</span>
-<h3 class="social-title">Bromélias podem abrigar o mosquito da dengue?</h3>
-<p class="social-text">Sim. Como acumulam água entre as folhas, as bromélias podem servir de criadouro para o Aedes aegypti, transmissor da dengue, zika e chikungunya. Isso já foi registrado no Brasil tanto em bromélias nativas quanto em bromélias de jardim.</p>
-<p class="social-text">Em Vitória (ES), pesquisadores examinaram entre 1998 e 1999 bromélias nativas que cresciam em afloramentos rochosos perto de casas e prédios. Em duas das cinco áreas estudadas, encontraram larvas de Aedes aegypti na água acumulada da bromélia Alcantarea extensa. Em Potim (SP), numa vistoria de rotina contra a dengue, larvas da espécie foram achadas numa bromélia ornamental (Aechmea fasciata) cultivada no quintal de uma casa.</p>
-<p class="social-text">Os mesmos estudos lembram que o Aedes prefere recipientes artificiais, como caixas-d’água, pneus e vasos. Por isso a orientação não é arrancar as bromélias, e sim cuidar delas.</p>
-<p class="social-text-2">Varejão et al. (2005), Revista da Sociedade Brasileira de Medicina Tropical; Forattini e Marques (2000), Revista de Saúde Pública; Ministério da Saúde.</p>
+<h3 class="social-title">Bromélias e o mosquito da dengue: o que a ciência diz</h3>
+<p class="social-text">Como acumulam água entre as folhas, as bromélias <strong>podem</strong> servir de criadouro para o Aedes aegypti, transmissor da dengue, zika e chikungunya. No Brasil, larvas do mosquito já foram encontradas numa bromélia de quintal (Aechmea fasciata) em Potim, SP (Forattini e Marques, 2000), e em bromélias nativas (Alcantarea extensa) de afloramentos rochosos perto de casas em Vitória, ES (Varejão et al., 2005).</p>
+<p class="social-text">Mas encontrar larvas não quer dizer que a bromélia seja um criadouro importante. No Jardim Botânico do Rio de Janeiro, a menos de 200 m de casas, pesquisadores examinaram 120 bromélias durante um ano: das 2.816 larvas e pupas de mosquito coletadas, só 2 eram de Aedes aegypti. Nas casas vizinhas, o mosquito era encontrado em recipientes artificiais (Mocellin et al., 2009).</p>
+<p class="social-text">Uma explicação está na própria água do tanque. Com a decomposição das folhas e restos que caem ali, ela fica ácida e cheia de outros organismos, que competem com as larvas ou as comem. Em experimentos com Aechmea fasciata, a água do tanque ficou ácida e menos larvas de Aedes aegypti sobreviveram nela do que em recipientes com água comum (Lopez et al., 2011). Em outro estudo, a água da bromélia Neoregelia compacta, ácida (pH 5,9) e com sua fauna natural, impediu a eclosão de todos os ovos do mosquito; na de Aechmea fasciata (pH 6,1), 45% das larvas morreram. Já a água usada na rega tinha pH 7,6, próximo do neutro (Guimarães et al., 2015).</p>
+<p class="social-text">E o manejo humano? A equipe de Lopez levantou a hipótese de que regar bromélias de jardim com frequência dilui a acidez do tanque e deixa a água mais parecida com a de um vaso comum, o que favoreceria o mosquito (hipótese descrita por Guimarães et al., 2015). Por enquanto isso é uma hipótese: não encontramos estudo que tenha testado diretamente a troca da água natural por água da torneira, e o experimento de Guimarães et al. (2015) não confirmou esse efeito. Por isso, a conclusão equilibrada é que a bromélia não é a vilã da dengue, mas, como qualquer lugar com água parada, precisa de cuidado.</p>
+<p class="social-text-2">Forattini e Marques (2000), Revista de Saúde Pública; Varejão et al. (2005), Revista da Sociedade Brasileira de Medicina Tropical; Mocellin et al. (2009), Memórias do Instituto Oswaldo Cruz; Lopez et al. (2011), Hydrobiologia; Guimarães et al. (2015), EntomoBrasilis; Ministério da Saúde.</p>
 </div>
 <div class="social-row">
 <div class="social-box-2">
-<div class="social-box-3">20 de 115</div>
-<p class="social-text-3">larvas e pupas de mosquito encontradas nas bromélias de Vitória (ES) eram de Aedes aegypti (Varejão et al., 2005).</p>
+<div class="social-box-3">2 de 2.816</div>
+<p class="social-text-3">larvas e pupas de mosquito coletadas em 120 bromélias do Jardim Botânico do Rio eram de Aedes aegypti (Mocellin et al., 2009).</p>
 </div>
 <div class="social-box-2">
-<p class="social-text-4">Por que a bromélia de casa pede atenção?</p>
-<p class="social-text-5">Bromélias de jardim são regadas com frequência, então a água do tanque quase nunca seca, e elas são difíceis de esvaziar. Sem cuidado, o tanque pode virar criadouro (Forattini e Marques, 2000).</p>
+<p class="social-text-4">Por que a água do tanque atrapalha o mosquito?</p>
+<p class="social-text-5">É ácida, por causa da decomposição da matéria orgânica, e abriga outros bichos que disputam alimento com as larvas ou as comem (Lopez et al., 2011; Guimarães et al., 2015).</p>
 </div>
 <div class="social-box-4">
 <p class="social-text-6">Cuidado certo em casa</p>
 <p class="social-text-7">O Ministério da Saúde recomenda retirar a água e fazer limpeza periódica em plantas que acumulam água, como bambus e bromélias. Lave o tanque com jato de água toda semana e elimine a água parada de pratinhos e vasos.</p>
 </div>
+</div>
+</article>
+
+<article class="social-video">
+<div class="social-video-quadro">
+<video class="social-video-player" controls preload="none" playsinline width="478" height="850" poster="video/tiktok-erikacanton.jpg" aria-describedby="social-video-desc">
+<source src="video/tiktok-erikacanton.mp4" type="video/mp4">
+Seu navegador não reproduz vídeos. <a href="video/tiktok-erikacanton.mp4">Baixe o vídeo</a>.
+</video>
+</div>
+<div class="social-video-info">
+<span class="social-tag">Na prática</span>
+<h3 class="social-title">A água que fica entre as folhas</h3>
+<p class="social-text" id="social-video-desc">Neste vídeo, uma cultivadora mostra uma bromélia em vaso e a água que se acumula entre as suas folhas: é justamente esse tanque que pede atenção no combate à dengue. O vídeo tem legendas embutidas.</p>
+<p class="social-video-credito">Vídeo: <a href="https://www.tiktok.com/@erikacanton" rel="noopener" target="_blank">@erikacanton</a>, publicado no TikTok. Reproduzido com fins educacionais, com crédito à autora.</p>
 </div>
 </article>
 
@@ -1050,6 +1068,43 @@ Expedição Bromélia
 </article>
 </div>
 <p class="bahia-text-12">Dados: Lima et al. (2026), Checklist of Bromeliaceae in the State of Bahia, Biota Neotropica. Mapa-base: svg-maps (CC BY 4.0).</p>
+</div>
+</section>
+
+<!-- VESTIBULARES -->
+<section class="vest-section" id="vestibular">
+<div class="container">
+<div class="section-head">
+<div>
+<p class="eyebrow eyebrow--sky-700">— Vestibulares e ENEM</p>
+<h2 class="section-title">Bromélias na prova</h2>
+</div>
+<p class="section-lead">Você sabia que as bromélias também aparecem em questões de vestibulares e do ENEM? Explore algumas questões que relacionam essa família a diferentes conteúdos da Biologia e descubra como suas características aparecem nas provas.</p>
+</div>
+<div class="vest-lista">
+<template data-for="q in questoes">
+<article class="vest-card" data-a-data-larga="{{q.larga}}">
+<figure class="vest-figure">
+<div class="vest-rolagem" tabindex="0" role="region" data-a-aria-label="Recorte da questão: {{q.prova}}"><img class="vest-img" loading="lazy" decoding="async" data-a-src="{{q.img}}" data-a-alt="{{q.alt}}"></div>
+<p class="vest-dica">Deslize a imagem para o lado para ler a questão inteira.</p>
+<figcaption class="vest-fonte" data-text="Recorte da prova original: {{q.fonte}}, {{q.prova}}, {{q.detalhe}}."></figcaption>
+</figure>
+<div class="vest-info">
+<p class="vest-prova" data-text="{{q.prova}}"></p>
+<p class="vest-detalhe" data-text="{{q.detalhe}}"></p>
+<span class="vest-tema" data-text="{{q.tema}}"></span>
+<button class="vest-btn" type="button" data-on="q.toggle" data-a-aria-expanded="{{q.aberta}}" data-a-aria-controls="{{q.painelId}}" data-text="{{q.rotulo}}"></button>
+<div class="vest-resposta" data-if="q.aberta" hidden data-a-id="{{q.painelId}}">
+<p class="vest-gabarito"><span data-text="{{q.rotuloGab}}"></span><strong data-text="{{q.gabarito}}"></strong></p>
+<template data-for="t in q.explicacao"><p class="vest-texto" data-text="{{t}}"></p></template>
+<p class="vest-revise">Revise no site</p>
+<ul class="vest-links"><template data-for="r in q.links"><li><a class="vest-link" data-a-href="{{r.h}}" data-text="{{r.t}}"></a></li></template></ul>
+</div>
+</div>
+</article>
+</template>
+</div>
+<p class="vest-nota">Questões originais: provas e instituições examinadoras indicadas nas respectivas referências.</p>
 </div>
 </section>
 
@@ -1229,43 +1284,6 @@ Expedição Bromélia
 </div>
 </section>
 
-<!-- VESTIBULARES -->
-<section class="vest-section" id="vestibular">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow eyebrow--sky-700">— Vestibulares e ENEM</p>
-<h2 class="section-title">Bromélias na prova</h2>
-</div>
-<p class="section-lead">Você sabia que as bromélias também aparecem em questões de vestibulares e do ENEM? Explore algumas questões que relacionam essa família a diferentes conteúdos da Biologia e descubra como suas características aparecem nas provas.</p>
-</div>
-<div class="vest-lista">
-<template data-for="q in questoes">
-<article class="vest-card" data-a-data-larga="{{q.larga}}">
-<figure class="vest-figure">
-<div class="vest-rolagem" tabindex="0" role="region" data-a-aria-label="Recorte da questão: {{q.prova}}"><img class="vest-img" loading="lazy" decoding="async" data-a-src="{{q.img}}" data-a-alt="{{q.alt}}"></div>
-<p class="vest-dica">Deslize a imagem para o lado para ler a questão inteira.</p>
-<figcaption class="vest-fonte" data-text="Recorte da prova original: {{q.fonte}}, {{q.prova}}, {{q.detalhe}}."></figcaption>
-</figure>
-<div class="vest-info">
-<p class="vest-prova" data-text="{{q.prova}}"></p>
-<p class="vest-detalhe" data-text="{{q.detalhe}}"></p>
-<span class="vest-tema" data-text="{{q.tema}}"></span>
-<button class="vest-btn" type="button" data-on="q.toggle" data-a-aria-expanded="{{q.aberta}}" data-a-aria-controls="{{q.painelId}}" data-text="{{q.rotulo}}"></button>
-<div class="vest-resposta" data-if="q.aberta" hidden data-a-id="{{q.painelId}}">
-<p class="vest-gabarito"><span data-text="{{q.rotuloGab}}"></span><strong data-text="{{q.gabarito}}"></strong></p>
-<template data-for="t in q.explicacao"><p class="vest-texto" data-text="{{t}}"></p></template>
-<p class="vest-revise">Revise no site</p>
-<ul class="vest-links"><template data-for="r in q.links"><li><a class="vest-link" data-a-href="{{r.h}}" data-text="{{r.t}}"></a></li></template></ul>
-</div>
-</div>
-</article>
-</template>
-</div>
-<p class="vest-nota">Questões originais: provas e instituições examinadoras indicadas nas respectivas referências.</p>
-</div>
-</section>
-
 <!-- LABORATÓRIO DE JOGOS -->
 <section class="jogos-section" id="jogos">
 <div class="container">
@@ -1407,11 +1425,14 @@ Expedição Bromélia
 <p class="biblio-text">Formatadas segundo a ABNT NBR 6023.</p>
 <ol class="biblio-list">
 <li class="biblio-item">ANGIOSPERM PHYLOGENY GROUP (APG IV). An update of the Angiosperm Phylogeny Group classification for the orders and families of flowering plants: APG IV. <b>Botanical Journal of the Linnean Society</b>, v. 181, n. 1, p. 1-20, 2016.</li>
+<li class="biblio-item">BENZING, D. H. <b>Bromeliaceae</b>: profile of an adaptive radiation. Cambridge: Cambridge University Press, 2000. 690 p.</li>
 <li class="biblio-item">BRASIL. Ministério da Saúde. <b>Aedes aegypti</b>. Brasília: Ministério da Saúde. Disponível em: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/aedes-aegypti. Acesso em: 29 nov. 2026.</li>
 <li class="biblio-item">CRAYN, D. M. et al. Cladograma de Bromeliaceae baseado no gene <i>ndhF</i> (2000). <i>In</i>: [AUTOR DA APOSTILA]. <b>[Título da apostila]</b>. p. 189-190.</li>
+<li class="biblio-item">EMBRAPA RONDÔNIA. <b>Sistema de produção para a cultura do abacaxi no estado de Rondônia</b>. Porto Velho: Embrapa Rondônia, 2020. (Sistemas de Produção, 38). Disponível em: https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1123953.</li>
 <li class="biblio-item">EUROPEAN MEDICINES AGENCY. <b>NexoBrid</b>: EPAR – medicine overview. Amsterdam: EMA. Disponível em: https://www.ema.europa.eu/en/documents/overview/nexobrid-epar-medicine-overview_en.pdf. Acesso em: 16 nov. 2026.</li>
 <li class="biblio-item">FORATTINI, O. P.; MARQUES, G. R. A. M. Nota sobre o encontro de <i>Aedes aegypti</i> em bromélias. <b>Revista de Saúde Pública</b>, v. 34, n. 5, 2000. DOI: 10.1590/S0034-89102000000500016.</li>
-<li class="biblio-item">GIVNISH, T. J. et al. Phylogeny, adaptive radiation, and historical biogeography in Bromeliaceae: insights from an eight-locus plastid phylogeny. <b>American Journal of Botany</b>, v. 98, n. 5, p. 872-895, 2011.</li>
+<li class="biblio-item">GIVNISH, T. J. et al. Phylogeny, adaptive radiation, and historical biogeography in Bromeliaceae: insights from an eight-locus plastid phylogeny. <b>American Journal of Botany</b>, v. 98, n. 5, p. 872-895, 2011. DOI: 10.3732/ajb.1000059.</li>
+<li class="biblio-item">GUIMARÃES, M. G. A.; SERDEIRO, M. T.; OLIVEIRA, A. A.; MALECK, M. Desenvolvimento, viabilidade e mortalidade de imaturos de <i>Aedes</i> (<i>Stegomyia</i>) <i>aegypti</i> Linnaeus, em água de duas espécies de bromélias: estudo bibliográfico e experimental. <b>EntomoBrasilis</b>, v. 8, n. 3, p. 214-221, 2015. DOI: 10.12741/ebrasilis.v8i3.515.</li>
 <li class="biblio-item">GUINNESS WORLD RECORDS. <b>Largest bromeliad</b>. Disponível em: https://www.guinnessworldrecords.com/world-records/550619-largest-bromeliad. Acesso em: 16 nov. 2026.</li>
 <li class="biblio-item">INSTITUTO NACIONAL DE ESTUDOS E PESQUISAS EDUCACIONAIS ANÍSIO TEIXEIRA (INEP). <b>Exame Nacional do Ensino Médio 2017</b>: 2º dia, caderno 7 (azul), questão 123. Brasília: Inep, 2017.</li>
 <li class="biblio-item">INSTITUTO NACIONAL DE ESTUDOS E PESQUISAS EDUCACIONAIS ANÍSIO TEIXEIRA (INEP). <b>Exame Nacional do Ensino Médio 2025</b>: 2º dia, caderno 11 (laranja), questão 103. Brasília: Inep, 2025.</li>
@@ -1419,6 +1440,8 @@ Expedição Bromélia
 <li class="biblio-item">INSTITUTO NACIONAL DE PESQUISAS ESPACIAIS (INPE). <b>Atlas da Mata Atlântica registra menor índice histórico de desmatamento em 40 anos de monitoramento</b>. Brasília: INPE, 14 maio 2026. Disponível em: https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/atlas-da-mata-atlantica-registra-menor-indice-historico-de-desmatamento-em-40-anos-de-monitoramento. Acesso em: 19 nov. 2026.</li>
 <li class="biblio-item">LEVE e resistente: fibra de curauá substitui a de vidro em peças automotivas. <b>Revista Pesquisa FAPESP</b>. Disponível em: https://revistapesquisa.fapesp.br/en/light-and-resistant/. Acesso em: 16 nov. 2026.</li>
 <li class="biblio-item">LIMA, A. S.; AONA, L. Y. S.; SOUZA, F. V. D.; SOUZA, E. H. Checklist of Bromeliaceae in the State of Bahia, Brazil. <b>Biota Neotropica</b>, v. 26, n. 2, e20251877, 2026. (Fonte dos números de Flora e Funga do Brasil, 2025, e Gouda et al., 2025.)</li>
+<li class="biblio-item">LOPEZ, L. C. S. et al. Effect of tank bromeliad micro-environment on <i>Aedes aegypti</i> larval mortality. <b>Hydrobiologia</b>, v. 665, p. 257-261, 2011. DOI: 10.1007/s10750-011-0605-8.</li>
+<li class="biblio-item">MOCELLIN, M. G. et al. Bromeliad-inhabiting mosquitoes in an urban botanical garden of dengue endemic Rio de Janeiro: are bromeliads productive habitats for the invasive vectors <i>Aedes aegypti</i> and <i>Aedes albopictus</i>? <b>Memórias do Instituto Oswaldo Cruz</b>, v. 104, n. 8, p. 1171-1176, 2009. DOI: 10.1590/S0074-02762009000800015.</li>
 <li class="biblio-item">PARAÍBA lidera a produção nacional de abacaxi. <b>Paraíba Business</b>, 14 set. 2025. Dados do IBGE, Produção Agrícola Municipal 2024. Disponível em: https://paraibabusiness.com.br/paraiba-abacaxi-producao-nacional/. Acesso em: 16 nov. 2026.</li>
 <li class="biblio-item">PITCAIRNIA feliciana. <i>In</i>: WIKIPEDIA. Disponível em: https://en.wikipedia.org/wiki/Pitcairnia_feliciana. Acesso em: 16 nov. 2026.</li>
 <li class="biblio-item">PITTENDRIGH, C. S. The bromeliad-<i>Anopheles</i>-malaria complex in Trinidad. I: The bromeliad flora. <b>Evolution</b>, v. 2, n. 1, p. 58-89, 1948.</li>
@@ -1475,12 +1498,22 @@ Expedição Bromélia
 <li class="cred-item"><span class="cred-span">História</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:Royal_Gardener_John_Rose_and_King_Charles_II_-_Hendrick_Danckerts_1675.jpeg">Royal Gardener John Rose and King Charles II - Hendrick Danckerts 1675.jpeg</a><span class="cred-autor">Atribuída a Hendrick Danckerts, c. 1675 · domínio público</span></li>
 <li class="cred-item"><span class="cred-span">História</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:Tillandsia_tenuifolia_var._tenuifolia_(as_Tillandsia_pulchella)_-_Curtis'_87_(Ser._3_no._17)_pl._5229_(1861).jpg">Tillandsia tenuifolia var. tenuifolia (as Tillandsia pulchella) - Curtis&#x27; 87 (Ser. 3 no. 17) pl. 5229 (1861).jpg</a><span class="cred-autor">Walter Hood Fitch, 1861 · domínio público</span></li>
 <li class="cred-item"><span class="cred-span">História</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:S%C3%ADtio_Roberto_Burle_Marx_-_55374375602.jpg">Sítio Roberto Burle Marx - 55374375602.jpg</a><span class="cred-autor">xiquinhosilva · CC BY 4.0</span></li>
+<li class="cred-item"><span class="cred-span">Estruturas: flores</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:Billbergia_pyramidalis_flower_2.jpg">Billbergia pyramidalis flower 2.jpg</a><span class="cred-autor">Wilfredo Rodríguez (Wilfredor), CC0</span></li>
+<li class="cred-item"><span class="cred-span">Estruturas: flores</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:Dyckia_maritima_4.jpg">Dyckia maritima 4.jpg</a><span class="cred-autor">Márcia Stefani, CC BY 2.0</span></li>
+<li class="cred-item"><span class="cred-span">Estruturas: flores</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:Pitcairnia_grafii_%28TS%29_1-00128.jpg">Pitcairnia grafii (TS) 1-00128.jpg</a><span class="cred-autor">Timm Stolten, CC BY-SA 3.0</span></li>
+<li class="cred-item"><span class="cred-span">Estruturas: flores</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:Dyckia_remotiflora_HRM3.JPG">Dyckia remotiflora HRM3.JPG</a><span class="cred-autor">Cillas, CC BY-SA 4.0</span></li>
+<li class="cred-item"><span class="cred-span">Ecologia: polinização</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:Aechmea_multiflora_L._B._Sm._-_Flickr_-_Alex_Popovkin%2C_Bahia%2C_Brazil_%285%29.jpg">Aechmea multiflora L. B. Sm. - Flickr - Alex Popovkin, Bahia, Brazil (5).jpg</a><span class="cred-autor">Alex Popovkin, CC BY 2.0</span></li>
+<li class="cred-item"><span class="cred-span">Ecologia: polinização</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:Ocreatus_underwoodii_Cola_de_raqueta_pierniblanco_Booted_Racketail_%28male%29_%2810368760355%29.jpg">Ocreatus underwoodii Cola de raqueta pierniblanco Booted Racketail (male) (10368760355).jpg</a><span class="cred-autor">Félix Uribe, CC BY-SA 2.0</span></li>
+<li class="cred-item"><span class="cred-span">Ecologia: dispersão</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:Starr-150811-0470-Tillandsia_sp-seeds_and_pappus-Enchanting_Floral_Gardens_of_Kula-Maui_%2825269167526%29.jpg">Starr-150811-0470-Tillandsia sp-seeds and pappus-Enchanting Floral Gardens of Kula-Maui (25269167526).jpg</a><span class="cred-autor">Forest e Kim Starr, CC BY 3.0</span></li>
+<li class="cred-item"><span class="cred-span">Ecologia: dispersão</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:Aechmea_mexicana_3zz.jpg">Aechmea mexicana 3zz.jpg</a><span class="cred-autor">David J. Stang, CC BY-SA 4.0</span></li>
+<li class="cred-item"><span class="cred-span">Ecologia: interações</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:The_secret_life_inside_bromeliads_-_Phyllodytes_melanomystax.jpg">The secret life inside bromeliads - Phyllodytes melanomystax.jpg</a><span class="cred-autor">Amanda Santiago F. L. Silva, CC BY 4.0</span></li>
+<li class="cred-item"><span class="cred-span">Ecologia: interações</span><a class="cred-link" href="https://commons.wikimedia.org/wiki/File:Golden_frog_Kaieteur_%282%29.jpg">Golden frog Kaieteur (2).jpg</a><span class="cred-autor">Bill Cameron, domínio público</span></li>
 </ul>
 <h3 class="cred-title-2">Fotos autorais</h3>
 <p class="cred-text-2">16 fotografias de Laynna Lisboa Alves: 14 feitas no campus da Universidade Estadual de Feira de Santana (UEFS), Feira de Santana (BA), em novembro de 2026, e 2 em Amélia Rodrigues (BA). Usadas na abertura, nos conceitos-chave, na morfologia, na economia, no mapa da Bahia e na seção “Bromélias no campus da UEFS”.</p>
 
 <h3 class="cred-title-2">Ilustrações originais</h3>
-<p class="cred-text-2">Mapa da Bahia (base: svg-maps, de Victor Cazanave, licença CC BY 4.0), ilustrações dos tipos ecológicos, cena do metabolismo CAM, ícones do ciclo de vida e do cultivo, esquema do tricoma escamiforme peltado, mapa de distribuição (contornos dos países: Natural Earth, domínio público), ilustração da anatomia de uma bromélia (baseada em Smith e Downs, 1977, e Padilla e Gardner, 1977), esquema do ciclo de vida, cladograma simplificado e diagrama floral: produzidos para este site.</p>
+<p class="cred-text-2">Vídeo da seção Importância social: @erikacanton, TikTok (https://www.tiktok.com/@erikacanton). Mapa da Bahia (base: svg-maps, de Victor Cazanave, licença CC BY 4.0), ilustrações dos tipos ecológicos, cena do metabolismo CAM, ícones do ciclo de vida e do cultivo, esquema do tricoma escamiforme peltado (seco e molhado), mapa de distribuição (contornos dos países: Natural Earth, domínio público), ilustração da anatomia de uma bromélia (baseada em Smith e Downs, 1977, e Padilla e Gardner, 1977), esquema do ciclo de vida, cladograma simplificado e diagrama floral: produzidos para este site.</p>
 </section>
 </div>
 </section>
@@ -1499,7 +1532,7 @@ Expedição Bromélia
 <!-- RODAPÉ -->
 <footer class="footer-footer">
 <div class="footer-row">
-<span class="footer-span">Expedição Bromélia · Elaborado por Laynna Lisboa Alves · BIO293: Sistemática Vegetal – Embriófitas · UEFS · 2026</span>
+<span class="footer-span">Expedição Bromélia: explorando a família Bromeliaceae · Elaborado por Laynna Lisboa Alves · BIO293: Sistemática Vegetal – Embriófitas · UEFS · 2026</span>
 <a class="footer-link" href="#referencias">Referências e créditos das imagens</a>
 <a class="footer-link" href="#inicio">Voltar ao topo ↑</a>
 </div>

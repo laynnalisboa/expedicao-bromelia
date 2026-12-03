@@ -476,8 +476,8 @@ template { display: none; }
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(48px, 7vw, 86px);
-  line-height: 0.98;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.02;
   letter-spacing: -1px;
   color: var(--slate-900);
 }
@@ -5216,3 +5216,89 @@ tr[data-sel="true"] > .subs-th-5 { color: var(--yellow-300); }
   .evo-periodo--neogeno { font-size: 0; }
   .evo-escala-66, .evo-escala-23 { display: none; }
 }
+
+/* Importância social: vídeo */
+.social-video {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+  padding: 32px;
+  border-radius: 36px;
+  background: var(--white);
+  border: 2px solid var(--rose-100, #FFE4E6);
+}
+.social-video-quadro {
+  flex: 0 1 280px;
+  margin: 0 auto;
+}
+.social-video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 478 / 850;
+  border-radius: 24px;
+  background: #111;
+}
+.social-video-info {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.social-video-credito {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--rose-800);
+}
+.social-video-credito a { color: inherit; font-weight: 800; }
+@media (max-width: 720px) {
+  .social-video { padding: 20px; gap: 20px; }
+}
+
+/* Ecologia: mosaico de fotos por tema */
+.eco-mosaico {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(180px, 1fr));
+  gap: 4px;
+  min-height: 440px;
+  background: var(--emerald-900, #064E3B);
+}
+.eco-foto {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--slate-900);
+}
+.eco-foto:first-child { grid-row: span 2; }
+.eco-foto img { transition: transform .5s ease; }
+.eco-foto:hover img, .eco-foto:focus-visible img { transform: scale(1.05); }
+.eco-foto:focus-visible { outline: 4px solid var(--amber-300, #FCD34D); outline-offset: -4px; }
+.eco-foto-legenda {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 36px 14px 12px;
+  background: linear-gradient(transparent, rgba(0,0,0,.78));
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+}
+.eco-foto .foto-credito { top: 8px; left: 8px; font-size: 9.5px; max-width: calc(100% - 16px); text-align: left; }
+@media (max-width: 720px) {
+  .eco-mosaico { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 160px; min-height: 0; }
+  .eco-foto:first-child { grid-row: auto; grid-column: span 2; }
+  .eco-foto-legenda { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .eco-foto img { transition: none; } }
+
+.morf-semente-foto { display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; }
+.morf-semente-foto img { transition: transform .5s ease; }
+.morf-semente-foto:hover img, .morf-semente-foto:focus-visible img { transform: scale(1.05); }
+.morf-semente-foto:focus-visible { outline: 4px solid var(--pink-600); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .morf-semente-foto img { transition: none; } }
