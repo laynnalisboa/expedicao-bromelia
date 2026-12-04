@@ -592,6 +592,13 @@
       var v = {
         regiao: regiao,
         regiaoFundo: FUNDO_ESCURO[regiao.cor] || regiao.cor,
+        regiaoFotos: regiao.fotos.map(function (f, i, todas) {
+          return Object.assign({}, f, {
+            abrir: function () {
+              lightbox.abrir(todas.map(function (y) { return { img: y.img, t: y.legenda, credito: creditoDe(y.img) }; }), i, regiao.nome + ': fotos');
+            }
+          });
+        }),
         abrirUefs: function () { lightbox.abrir(FOTOS_CAMPUS, 0, 'Fotos do campus da UEFS'); }
       };
       REGIOES.forEach(function (g) {
